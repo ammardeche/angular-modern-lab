@@ -15,24 +15,26 @@ export class SignalBasics {
   // define a signal to hold the count value
   count = signal(0);
 
-  /* if you want to change the value of a signal , you have to use the set method or update method */
+  /* if you want to change the value of a signal , you have to use the set() method 
+  or update() method */
 
-  // change the value of the count signal
+  // change signal value
 
   // set method
   setNewValue = () => this.count.set(10);
   // update method
   increment = () => this.count.update((currentValue) => currentValue + 1);
 
-  // ----- Second part -------
+  /* ----- Second part ------- */
 
   // you have also another option to make your signal readonly by using the readonly method
-
+  // cannot be changed outside from outside
   private readonly _value = signal(0);
 
   readonly value = this._value.asReadonly();
 
   /*
-  - in this case , you cannot change the value of the signal
+  - writeable signal `count ` ==> can read  / write 
+  - read only signals ` value ` ==> can only read 
   */
 }
