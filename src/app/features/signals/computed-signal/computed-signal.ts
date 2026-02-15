@@ -1,4 +1,4 @@
-import { Component, computed, Signal, signal, WritableSignal } from '@angular/core';
+import { Component, computed, OnInit, Signal, signal, WritableSignal } from '@angular/core';
 
 @Component({
   selector: 'app-computed-signal',
@@ -10,14 +10,8 @@ import { Component, computed, Signal, signal, WritableSignal } from '@angular/co
   `,
 })
 export class ComputedSignal {
-  // computed signal are read-only signals that derive their value from other signals
+  // computed signal depends on another signal and angular updates it automatically  when their dependencies change
+  count: WritableSignal<number> = signal(100);
 
-  count: WritableSignal<number> = signal(0);
-  DoubleCount: Signal<number> = computed(() => this.count() + 1);
-
-  /* the doubleCount depends on the count value whenever the count value updates
-
-    Angular knows that doubleCounts need to update 
-   
-   */
+  DoubleCount: Signal<number> = computed(() => this.count() * 2);
 }

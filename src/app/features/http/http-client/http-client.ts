@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 @Component({
   selector: 'app-http-client',
   imports: [],
-  templateUrl: './http-client.html',
-  styleUrl: './http-client.css',
+  template: ``,
 })
 export class HttpClient {
+  private http = inject(HttpClient);
 
+  // users$ = this.http.get<User []>('https://jsonplaceholder.typicode.com/users');
 }
